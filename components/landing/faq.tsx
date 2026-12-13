@@ -12,12 +12,12 @@ const FAQS = [
   },
   {
     question: "Do I need my own API key?",
-    answer: "Yes. PromptForge runs entirely in your browser and calls AI providers directly from the client. You supply your own API key for Gemini, Claude, GPT, or OpenCode — no data passes through any intermediary server.",
+    answer: "Yes. PromptForge sends AI requests directly from your browser to the provider you select. Prompt workspace data and API keys are stored in browser localStorage. Separate server-side routes handle Paddle billing events and store billing records; Vercel Analytics is also integrated.",
     icon: Key,
   },
   {
     question: "Is my data private?",
-    answer: "Your prompts and API keys never leave your browser (except when sent directly to the AI provider you choose). Everything is stored in localStorage — there are no backend servers, no databases, and no user accounts.",
+    answer: "Your prompts, history, templates, preferences, and API keys are stored in browser localStorage. When you use an AI feature, the relevant prompt is sent directly to the provider you select. PromptForge also has server-side Paddle billing routes and a Neon Postgres database for customer, purchase, and subscription metadata; that billing database does not store your prompts or API keys. Vercel Analytics is integrated.",
     icon: Shield,
   },
   {
@@ -37,7 +37,7 @@ const FAQS = [
   },
   {
     question: "What payment methods do you accept?",
-    answer: "We accept all major credit cards, debit cards, and digital wallets through Stripe. Payment is processed securely — we never see or store your card details.",
+    answer: "Payments are processed through Paddle. Paddle handles payment details; PromptForge receives billing events and stores limited customer, purchase, and subscription metadata for access and subscription management.",
     icon: Wallet,
   },
   {

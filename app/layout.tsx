@@ -22,17 +22,17 @@ export const metadata: Metadata = {
       { url: "/favicon.svg", rel: "icon", type: "image/svg+xml" },
     ],
   },
-  metadataBase: new URL("https://prompt-forge.vercel.app"),
+  metadataBase: new URL("https://prompt-forge-engineer.vercel.app"),
   openGraph: {
     title: "PromptForge",
     description: "Precision prompts at the speed of thought. Transform ideas into optimized, high-performance instructions.",
-    url: "https://prompt-forge.vercel.app",
+    url: "https://prompt-forge-engineer.vercel.app",
     siteName: "PromptForge",
     locale: "en_US",
     type: "website",
     images: [
       {
-        url: "https://prompt-forge.vercel.app/promptforge-thumb.png",
+        url: "https://prompt-forge-engineer.vercel.app/promptforge-thumb.png",
         width: 1200,
         height: 630,
         alt: "PromptForge — AI Prompt Crafting for Freelancers",
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "PromptForge",
     description: "Precision prompts at the speed of thought. Transform ideas into optimized, high-performance instructions.",
-    images: ["https://prompt-forge.vercel.app/promptforge-thumb.png"],
+    images: ["https://prompt-forge-engineer.vercel.app/promptforge-thumb.png"],
   },
   robots: {
     index: true,
