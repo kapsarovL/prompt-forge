@@ -3,16 +3,16 @@
   "version": "0.1.0",
   "private": true,
   "packageManager": "pnpm@11.2.2",
-  "description": "A client-side prompt engineering workspace — craft, refine, evaluate, and optimize LLM prompts entirely in the browser.",
+  "description": "A browser-based AI prompt engineering workspace with separate server-side billing integrations.",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/prismaflux/prompt-forge.git"
+    "url": "git+https://github.com/kapsarovL/prompt-forge.git"
   },
   "bugs": {
-    "url": "https://github.com/prismaflux/prompt-forge/issues"
+    "url": "https://github.com/kapsarovL/prompt-forge/issues"
   },
-  "homepage": "https://github.com/prismaflux/prompt-forge#readme",
+  "homepage": "https://github.com/kapsarovL/prompt-forge#readme",
   "type": "module",
   "scripts": {
     "dev": "next dev",
