@@ -37,6 +37,8 @@ Turn rough intent into production-ready prompts through a focused cycle: **Gener
 
 **Bring your own API keys.** PromptForge connects directly to Gemini, Anthropic Claude, OpenAI, and OpenCode. Your keys stay in your browser — we never see them. Zero accounts, zero server storage, zero lock-in.
 
+For the design and engineering decisions behind the workspace, see the [PromptForge case study](https://lazarkapsarov.vercel.app/case-studies/prompt-forge?utm_source=github&utm_medium=referral&utm_campaign=portfolio_authority&utm_content=promptforge_readme).
+
 ## Features
 
 ### Prompt Generation
