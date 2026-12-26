@@ -23,28 +23,35 @@ export default function PrivacyPage() {
         personal data exposure is minimal by design.
       </p>
 
-      <h2>2. Data We Do Not Collect</h2>
-      <p>PromptForge does not collect, transmit, or store the following on any server we control:</p>
-      <ul>
-        <li>Personal identifying information (name, email, address, phone number)</li>
-        <li>Account credentials (there are no user accounts)</li>
-        <li>Payment card details (processed entirely by Paddle)</li>
-        <li>Usage analytics, telemetry, or tracking data</li>
-        <li>Content you generate or prompts you craft</li>
-        <li>Browser fingerprinting or device identifiers</li>
-      </ul>
+      <h2>2. Data Processed by PromptForge</h2>
+      <p>
+        PromptForge is designed to keep prompt workspace content and user-supplied AI provider API keys in
+        browser storage. The Service also processes limited information on its servers for billing and purchase
+        access, including Paddle customer identifiers, customer email or name when supplied by Paddle, purchase
+        records, subscription records, and a purchase-access session cookie.
+      </p>
+      <p>
+        PromptForge does not store prompt workspace content or user-supplied AI provider API keys in its
+        billing database. Payment card details are handled by Paddle, not stored by PromptForge.
+      </p>
+      <p>
+        Vercel Analytics is integrated into the application. Analytics processing is separate from prompt
+        workspace storage and is subject to the applicable Vercel terms and privacy information.
+      </p>
 
       <h2>3. Data Stored in Your Browser</h2>
       <p>
-        PromptForge uses browser localStorage to persist your data locally on your device. This data never
-        leaves your browser unless you explicitly send it to an AI provider or export it yourself.
+        PromptForge uses browser localStorage to persist workspace data on your device. Prompt content and
+        API keys are not written to the PromptForge billing database. When you use an AI feature, the relevant
+        prompt and API request are sent directly from your browser to the AI provider you select.
       </p>
       <p>localStorage stores:</p>
       <ul>
         <li>
           <strong>API keys</strong> — your personal keys for Gemini, Anthropic Claude, and OpenCode.
-          These are encrypted with AES-256-GCM using a key derived from your browser. They are sent directly to
-          the respective AI provider and are never transmitted to any PromptForge server.
+          API keys are stored in browser localStorage. The application provides optional client-side
+          AES-256-GCM encryption for stored keys; encryption is not described as always enabled. Keys are used
+          by the browser to send requests directly to the respective AI provider.
         </li>
         <li>
           <strong>Prompts and history</strong> — generated prompts, versions, saved templates, categories, and
@@ -100,7 +107,9 @@ export default function PrivacyPage() {
         is essential for the Service to function and is not used by any third party.
       </p>
       <p>
-        We do not use advertising cookies, analytics cookies, or any tracking cookies.
+        Vercel Analytics is integrated in the application. Consult Vercel's privacy documentation for details
+        about analytics processing. The application code inspected for this update does not establish a
+        complete list of cookies or other identifiers used by the analytics provider.
       </p>
 
       <h2>7. Data Security</h2>
@@ -111,7 +120,8 @@ export default function PrivacyPage() {
         <li>API keys are encrypted at rest in your browser using AES-256-GCM</li>
         <li>All communication with AI providers occurs over TLS/HTTPS</li>
         <li>Payment data is handled exclusively by PCI-compliant payment processors</li>
-        <li>We do not maintain servers that store personal data</li>
+        <li>Prompt workspace content and user-supplied AI API keys are not stored in the billing database</li>
+        <li>Server-side billing routes verify Paddle webhook signatures before processing billing events</li>
       </ul>
       <p>
         However, no method of electronic transmission or storage is 100% secure. We cannot guarantee absolute
@@ -120,12 +130,14 @@ export default function PrivacyPage() {
 
       <h2>8. Data Retention</h2>
       <p>
-        PromptForge retains no data on servers. All data is stored in your browser and persists until you
-        delete it. You have full control over your data at all times.
+        Workspace data stored in browser localStorage persists until it is cleared by the user or removed
+        through the application. Separately, PromptForge's server-side billing database stores Paddle customer,
+        purchase, and subscription records. The inspected application code does not define a complete retention
+        schedule for those records; the service operator should document the applicable retention and deletion
+        procedures before this policy is treated as final.
       </p>
       <p>
-        Paddle retains transaction records as required by law. This data is governed by Paddle&apos;s privacy
-        policy, not ours.
+        Paddle separately processes payment information under its own privacy policy.
       </p>
 
       <h2>9. International Data Transfers</h2>
@@ -153,9 +165,9 @@ export default function PrivacyPage() {
         </li>
       </ul>
       <p>
-        Because PromptForge does not collect or store personal data on servers, most data rights are exercised
-        directly by you through your browser (e.g., clearing localStorage). For payment-related data requests,
-        contact Paddle directly.
+        You can manage browser workspace data by clearing the site's localStorage. Requests concerning
+        billing customer, purchase, or subscription records should be directed to the service operator. Requests
+        concerning payment information processed by Paddle may also need to be directed to Paddle.
       </p>
 
       <h2>11. Children&apos;s Privacy</h2>
@@ -182,7 +194,7 @@ export default function PrivacyPage() {
       <p>
         PromptForge is open source. You can audit the code to verify these privacy claims. The source code is
         available on{" "}
-        <a href="https://github.com/prismaflux/prompt-forge" target="_blank" rel="noopener noreferrer">
+        <a href="https://github.com/kapsarovL/prompt-forge" target="_blank" rel="noopener noreferrer">
           GitHub
         </a>
         .
@@ -191,7 +203,7 @@ export default function PrivacyPage() {
       <h2>15. Contact</h2>
       <p>
         Questions about this Privacy Policy? Open an issue on{" "}
-        <a href="https://github.com/prismaflux/prompt-forge" target="_blank" rel="noopener noreferrer">
+        <a href="https://github.com/kapsarovL/prompt-forge" target="_blank" rel="noopener noreferrer">
           GitHub
         </a>.
       </p>

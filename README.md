@@ -35,7 +35,9 @@ PromptForge is a client-side AI prompt engineering workspace built for freelance
 
 Turn rough intent into production-ready prompts through a focused cycle: **Generate → Refine → Evaluate → Organize**. Every prompt gets versioned automatically so you never lose a good iteration.
 
-**Bring your own API keys.** PromptForge connects directly to Gemini, Anthropic Claude, and OpenCode. Your keys stay in your browser — we never see them. Zero accounts, zero server storage, zero lock-in.
+**Bring your own API keys.** PromptForge connects directly to Gemini, Anthropic Claude, and OpenCode. Your API keys and prompt workspace data are stored in your browser. AI requests are sent directly from the browser to the provider you select. Separate server-side billing routes process Paddle events and store customer, purchase, and subscription metadata in Neon Postgres. The billing database does not store API keys or prompt workspace content.
+
+For the design and engineering decisions behind the workspace, see the [PromptForge case study](https://lazarkapsarov.vercel.app/case-studies/prompt-forge?utm_source=github&utm_medium=referral&utm_campaign=portfolio_authority&utm_content=promptforge_readme).
 
 ## Features
 
@@ -62,7 +64,7 @@ Turn rough intent into production-ready prompts through a focused cycle: **Gener
 ### Security
 
 - **Client-side encryption** — Encrypt stored API keys with a passphrase using AES-256-GCM + PBKDF2
-- **Zero server storage** — No accounts, no passwords, no data sent to our servers
+- **Browser-first workspace storage** — Prompt history, templates, preferences, and API keys stay in browser storage; billing metadata is handled separately by server-side Paddle integrations
 
 ---
 
@@ -235,7 +237,7 @@ prompt-forge/
 
 ## Data Storage
 
-All user data lives in **browser localStorage**. Clearing browser data resets everything.
+Prompt workspace data (including API keys, prompt history, versions, templates, and preferences) lives in **browser localStorage**. Clearing browser data resets that workspace data. Separately, server-side billing routes process Paddle webhooks and store limited customer, purchase, and subscription metadata in Neon Postgres. The billing database does not store API keys or prompt workspace content.
 
 | Key | Description |
 |-----|-------------|
