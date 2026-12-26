@@ -28,11 +28,6 @@ interface SettingsModalProps {
   hasAnthropicKey: boolean;
   anthropicModel: string;
   onSetAnthropicModel: (model: string) => void;
-  onSaveCodexKey: (key: string) => Promise<boolean>;
-  onClearCodexKey: () => void;
-  hasCodexKey: boolean;
-  codexModel: string;
-  onSetCodexModel: (model: string) => void;
   // Encryption
   isEncryptionActive: boolean;
   onEnableEncryption: (passphrase: string) => Promise<boolean>;
@@ -54,11 +49,6 @@ export function SettingsModal(props: SettingsModalProps) {
     keyInput: "", showKey: false, isSaving: false, status: null,
     modelInput: props.anthropicModel,
   });
-  const [codex, setCodex] = useState<ProviderFormState>({
-    keyInput: "", showKey: false, isSaving: false, status: null,
-    modelInput: props.codexModel,
-  });
-
   const updateField = <K extends keyof ProviderFormState>(
     setter: React.Dispatch<React.SetStateAction<ProviderFormState>>,
     field: K,
@@ -126,7 +116,6 @@ export function SettingsModal(props: SettingsModalProps) {
     setGemini({ keyInput: "", showKey: false, isSaving: false, status: null });
     setOpencode({ keyInput: "", showKey: false, isSaving: false, status: null, modelInput: props.opencodeModel, baseUrlInput: props.opencodeBaseUrl });
     setAnthropic({ keyInput: "", showKey: false, isSaving: false, status: null, modelInput: props.anthropicModel });
-    setCodex({ keyInput: "", showKey: false, isSaving: false, status: null, modelInput: props.codexModel });
     setActiveTab("gemini");
     props.onClose();
   };
@@ -198,24 +187,6 @@ export function SettingsModal(props: SettingsModalProps) {
               props.onSetAnthropicModel(anthropic.modelInput?.trim() || DEFAULT_MODELS.anthropic);
             })}
             onClear={() => handleClearKey(setAnthropic, props.onClearAnthropicKey, "Anthropic")}
-          />
-        );
-      case "codex":
-        return (
-          <ProviderSettings
-            state={codex}
-            setState={setCodex}
-            name="OpenAI Codex"
-            description="GPT-4o, GPT-4o Mini, o3-mini models"
-            accentColor={TAB_COLORS.codex}
-            placeholder="sk-..."
-            docUrl="https://platform.openai.com/api-keys"
-            docLabel="platform.openai.com"
-            hasKey={props.hasCodexKey}
-            onSave={() => handleSaveKey(setCodex, codex, props.onSaveCodexKey, "OpenAI", () => {
-              props.onSetCodexModel(codex.modelInput?.trim() || DEFAULT_MODELS.codex);
-            })}
-            onClear={() => handleClearKey(setCodex, props.onClearCodexKey, "OpenAI")}
           />
         );
       case "security":

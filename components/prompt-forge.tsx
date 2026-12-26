@@ -14,7 +14,7 @@ import { VersionsModal } from "@/components/versions-modal";
 import { EvaluationModal } from "@/components/evaluation-modal";
 import { FeedbackModal } from "@/components/feedback-modal";
 import { SettingsModal } from "@/components/settings-modal";
-import { CATEGORIES, MODELS, OPENCODE_MODELS, ANTHROPIC_MODELS, CODEX_MODELS } from "@/lib/types";
+import { CATEGORIES, MODELS, OPENCODE_MODELS, ANTHROPIC_MODELS } from "@/lib/types";
 import { useToast } from "@/hooks/use-toast";
 import { useProviderState } from "@/hooks/use-provider-state";
 import { useHistoryState } from "@/hooks/use-history-state";
@@ -43,7 +43,6 @@ export function PromptForge() {
     provider: providerState.provider,
     opencodeModel: providerState.opencodeModel,
     anthropicModel: providerState.anthropicModel,
-    codexModel: providerState.codexModel,
     onOpenEvaluation: modalState.openEvaluation,
     onSetEvaluationResult: modalState.setEvaluationResult,
     onSetEvaluationError: modalState.setEvaluationError,
@@ -54,9 +53,7 @@ export function PromptForge() {
     ? OPENCODE_MODELS
     : providerState.provider === "anthropic"
       ? ANTHROPIC_MODELS
-      : providerState.provider === "codex"
-        ? CODEX_MODELS
-        : MODELS;
+      : MODELS;
 
   // --- Filtered templates (depends on history state templates) ---
   const filteredTemplates = useMemo(() => {
@@ -169,8 +166,6 @@ export function PromptForge() {
           onSetOpencodeModel={providerState.handleSetOpencodeModel}
           anthropicModel={providerState.anthropicModel}
           onSetAnthropicModel={providerState.handleSetAnthropicModel}
-          codexModel={providerState.codexModel}
-          onSetCodexModel={providerState.handleSetCodexModel}
           onOpenVersions={modalState.openVersions}
           onOpenGallery={modalState.openGallery}
         />
@@ -251,13 +246,6 @@ export function PromptForge() {
           hasAnthropicKey={providerState.anthropicKey !== null}
           anthropicModel={providerState.anthropicModel}
           onSetAnthropicModel={providerState.handleSetAnthropicModel}
-          onSaveCodexKey={providerState.handleSaveCodexKey}
-          onClearCodexKey={() => {
-            if (window.confirm("Clear OpenAI Codex API key?")) providerState.handleClearCodexKey();
-          }}
-          hasCodexKey={providerState.codexKey !== null}
-          codexModel={providerState.codexModel}
-          onSetCodexModel={providerState.handleSetCodexModel}
           isEncryptionActive={!!providerState.passphrase || providerState.isEncryptionLocked}
           onEnableEncryption={providerState.handleEnableEncryption}
           onDisableEncryption={providerState.handleDisableEncryption}

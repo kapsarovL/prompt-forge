@@ -15,7 +15,7 @@ Thanks for your interest in contributing! Here's how to get started.
 - **Next.js 16 App Router** with Server Components and Server Actions
 - **Client-side** — prompt generation, refinement, evaluation, and encryption all run in the browser
 - **Server-side** — Paddle webhooks, customer portal, access control via Neon Postgres
-- **AI providers** — Gemini, Anthropic Claude, OpenAI, and OpenCode (all via client-side API calls with user-provided keys)
+- **AI providers** — Gemini, Anthropic Claude, and OpenCode (all via client-side API calls with user-provided keys)
 - **Payments** — Paddle integration for subscriptions and one-time purchases
 
 ## Making Changes

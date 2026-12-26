@@ -54,8 +54,6 @@ interface ForgeGeneratorProps {
   onSetOpencodeModel: (model: string) => void;
   anthropicModel?: string;
   onSetAnthropicModel?: (model: string) => void;
-  codexModel?: string;
-  onSetCodexModel?: (model: string) => void;
   onOpenVersions: () => void;
   onOpenGallery?: () => void;
 }
@@ -77,7 +75,6 @@ export function ForgeGenerator(props: ForgeGeneratorProps) {
     provider, setProvider,
     opencodeModel, onSetOpencodeModel,
     anthropicModel, onSetAnthropicModel,
-    codexModel, onSetCodexModel,
     onOpenVersions, onOpenGallery,
   } = props;
 
@@ -163,8 +160,6 @@ export function ForgeGenerator(props: ForgeGeneratorProps) {
               onSetOpencodeModel={onSetOpencodeModel}
               anthropicModel={anthropicModel}
               onSetAnthropicModel={onSetAnthropicModel}
-              codexModel={codexModel}
-              onSetCodexModel={onSetCodexModel}
             />
           </div>
 

@@ -110,7 +110,6 @@ interface EncryptedKeyBundle {
   gemini: string | null;
   opencode: string | null;
   anthropic: string | null;
-  codex: string | null;
 }
 
 /**
@@ -123,14 +122,12 @@ export async function initEncryption(
     gemini: string | null;
     opencode: string | null;
     anthropic: string | null;
-    codex: string | null;
   },
 ): Promise<void> {
   const bundle: EncryptedKeyBundle = {
     gemini: currentKeys.gemini ? await encrypt(currentKeys.gemini, passphrase) : null,
     opencode: currentKeys.opencode ? await encrypt(currentKeys.opencode, passphrase) : null,
     anthropic: currentKeys.anthropic ? await encrypt(currentKeys.anthropic, passphrase) : null,
-    codex: currentKeys.codex ? await encrypt(currentKeys.codex, passphrase) : null,
   };
 
   setStorageString(STORAGE_KEYS.ENCRYPTED_KEY_BUNDLE, JSON.stringify(bundle));
@@ -147,24 +144,21 @@ export async function decryptAllKeys(
   gemini: string | null;
   opencode: string | null;
   anthropic: string | null;
-  codex: string | null;
 } | null> {
   try {
     const raw = getStorageString(STORAGE_KEYS.ENCRYPTED_KEY_BUNDLE, "");
     if (!raw) return null;
 
     const bundle: EncryptedKeyBundle = JSON.parse(raw);
-    const result: { gemini: string | null; opencode: string | null; anthropic: string | null; codex: string | null } = {
+    const result: { gemini: string | null; opencode: string | null; anthropic: string | null } = {
       gemini: null,
       opencode: null,
       anthropic: null,
-      codex: null,
     };
 
     if (bundle.gemini) result.gemini = await decrypt(bundle.gemini, passphrase);
     if (bundle.opencode) result.opencode = await decrypt(bundle.opencode, passphrase);
     if (bundle.anthropic) result.anthropic = await decrypt(bundle.anthropic, passphrase);
-    if (bundle.codex) result.codex = await decrypt(bundle.codex, passphrase);
 
     return result;
   } catch {

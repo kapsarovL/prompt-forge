@@ -8,9 +8,8 @@ import type { OpenCodeConfig } from "@/lib/opencode";
 import { getApiKey } from "@/lib/gemini";
 import { getOpenCodeConfig, validateOpenCodeKey, OPENCODE_DEFAULT_BASE_URL, OPENCODE_DEFAULT_MODEL } from "@/lib/opencode";
 import type { ValidationResult } from "@/lib/opencode";
-import { ANTHROPIC_MODELS, CODEX_MODELS } from "@/lib/types";
+import { ANTHROPIC_MODELS } from "@/lib/types";
 import * as anthropicLib from "@/lib/anthropic";
-import * as codexLib from "@/lib/codex";
 import { STORAGE_KEYS, getStorageString, setStorageString, removeStorageItem } from "@/lib/storage";
 import { isEncryptionActive, initEncryption, decryptAllKeys, clearEncryption } from "@/lib/crypto";
 
@@ -54,19 +53,10 @@ export function useProviderState() {
     getStorageString(STORAGE_KEYS.ANTHROPIC_MODEL, ANTHROPIC_MODELS[0].id),
   );
 
-  // Codex
-  const [codexKey, setCodexKeyState] = useState<string | null>(() => {
-    if (isEncryptionActive()) return null;
-    return getStorageString(STORAGE_KEYS.CODEX_KEY, "") || null;
-  });
-  const [codexModel, setCodexModelState] = useState(() =>
-    getStorageString(STORAGE_KEYS.CODEX_MODEL, CODEX_MODELS[0].id),
-  );
-
   // Provider preference
   const [provider, setProvider] = useState<Provider>(() => {
     const saved = getStorageString(STORAGE_KEYS.PROVIDER, "gemini");
-    if (saved === "gemini" || saved === "opencode" || saved === "anthropic" || saved === "codex") return saved;
+    if (saved === "gemini" || saved === "opencode" || saved === "anthropic") return saved;
     return "gemini";
   });
 
@@ -180,34 +170,6 @@ export function useProviderState() {
     return null;
   }, [anthropicKey, anthropicModel]);
 
-  // --- Codex handlers ---
-  const handleSaveCodexKey = useCallback(async (key: string): Promise<boolean> => {
-    const valid = await codexLib.validateCodexKey(key);
-    if (valid) {
-      setCodexKeyState(key);
-      codexLib.setCodexKey(key);
-      codexLib.setCodexModel(codexModel);
-    }
-    return valid;
-  }, [codexModel]);
-
-  const handleClearCodexKey = useCallback(() => {
-    setCodexKeyState(null);
-    codexLib.removeCodexKey();
-  }, []);
-
-  const handleSetCodexModel = useCallback((model: string) => {
-    setCodexModelState(model);
-    codexLib.setCodexModel(model);
-  }, []);
-
-  const getEffectiveCodexConfig = useCallback((): { apiKey: string; model: string } | null => {
-    const envKey = codexLib.getCodexKey();
-    if (envKey) return { apiKey: envKey, model: codexModel };
-    if (codexKey) return { apiKey: codexKey, model: codexModel };
-    return null;
-  }, [codexKey, codexModel]);
-
   // --- Encryption handlers ---
 
   /**
@@ -220,7 +182,6 @@ export function useProviderState() {
         gemini: geminiKey,
         opencode: opencodeKey,
         anthropic: anthropicKey,
-        codex: codexKey,
       };
 
       await initEncryption(newPassphrase, currentKeys);
@@ -229,7 +190,6 @@ export function useProviderState() {
       removeStorageItem(STORAGE_KEYS.GEMINI_KEY);
       removeStorageItem(STORAGE_KEYS.OPENCODE_KEY);
       removeStorageItem(STORAGE_KEYS.ANTHROPIC_KEY);
-      removeStorageItem(STORAGE_KEYS.CODEX_KEY);
 
       setPassphrase(newPassphrase);
       setIsEncryptionLocked(false);
@@ -237,7 +197,7 @@ export function useProviderState() {
     } catch {
       return false;
     }
-  }, [geminiKey, opencodeKey, anthropicKey, codexKey]);
+  }, [geminiKey, opencodeKey, anthropicKey]);
 
   /**
    * Unlocks encrypted keys by decrypting them with the given passphrase.
@@ -250,7 +210,6 @@ export function useProviderState() {
       if (decrypted.gemini) setGeminiKey(decrypted.gemini);
       if (decrypted.opencode) setOpencodeKey(decrypted.opencode);
       if (decrypted.anthropic) setAnthropicKeyState(decrypted.anthropic);
-      if (decrypted.codex) setCodexKeyState(decrypted.codex);
 
       setPassphrase(unlockPassphrase);
       setIsEncryptionLocked(false);
@@ -268,22 +227,19 @@ export function useProviderState() {
     if (geminiKey) setStorageString(STORAGE_KEYS.GEMINI_KEY, geminiKey);
     if (opencodeKey) setStorageString(STORAGE_KEYS.OPENCODE_KEY, opencodeKey);
     if (anthropicKey) setStorageString(STORAGE_KEYS.ANTHROPIC_KEY, anthropicKey);
-    if (codexKey) setStorageString(STORAGE_KEYS.CODEX_KEY, codexKey);
 
     // Then clear the encrypted bundle
     clearEncryption();
     setPassphrase(null);
     setIsEncryptionLocked(false);
-  }, [geminiKey, opencodeKey, anthropicKey, codexKey]);
+  }, [geminiKey, opencodeKey, anthropicKey]);
 
   // --- Computed ---
   const hasApiKey = provider === "gemini"
     ? !!(geminiKey || getApiKey())
     : provider === "opencode"
       ? !!(opencodeKey || getOpenCodeConfig())
-      : provider === "anthropic"
-        ? !!(anthropicKey || anthropicLib.getAnthropicKey())
-        : !!(codexKey || codexLib.getCodexKey());
+      : !!(anthropicKey || anthropicLib.getAnthropicKey());
 
   const hasCustomKey = geminiKey !== null;
 
@@ -293,8 +249,7 @@ export function useProviderState() {
     geminiModel,
     opencodeConfig: getEffectiveOpenCodeConfig(),
     anthropicConfig: getEffectiveAnthropicConfig(),
-    codexConfig: getEffectiveCodexConfig(),
-  }), [provider, geminiKey, getEffectiveOpenCodeConfig, getEffectiveAnthropicConfig, getEffectiveCodexConfig]);
+  }), [provider, geminiKey, getEffectiveOpenCodeConfig, getEffectiveAnthropicConfig]);
 
   return {
     provider,
@@ -305,8 +260,6 @@ export function useProviderState() {
     opencodeBaseUrl,
     anthropicKey,
     anthropicModel,
-    codexKey,
-    codexModel,
     passphrase,
     isEncryptionLocked,
     hasApiKey,
@@ -323,10 +276,6 @@ export function useProviderState() {
     handleClearAnthropicKey,
     handleSetAnthropicModel,
     getEffectiveAnthropicConfig,
-    handleSaveCodexKey,
-    handleClearCodexKey,
-    handleSetCodexModel,
-    getEffectiveCodexConfig,
     handleEnableEncryption,
     handleUnlockKeys,
     handleDisableEncryption,

@@ -28,8 +28,6 @@ export interface UsePromptStateOptions {
   opencodeModel: string;
   /** Current anthropic model (needed for model name in history). */
   anthropicModel: string;
-  /** Current codex model (needed for model name in history). */
-  codexModel: string;
   /** Called to open the evaluation modal with results. */
   onOpenEvaluation: () => void;
   /** Called to set evaluation results. */
@@ -50,7 +48,6 @@ export function usePromptState(options: UsePromptStateOptions) {
     provider,
     opencodeModel,
     anthropicModel,
-    codexModel,
     onOpenEvaluation,
     onSetEvaluationResult,
     onSetEvaluationError,
@@ -76,9 +73,7 @@ export function usePromptState(options: UsePromptStateOptions) {
     ? opencodeModel
     : provider === "anthropic"
       ? anthropicModel
-      : provider === "codex"
-        ? codexModel
-        : modelSelection;
+      : modelSelection;
 
   const handleGenerate = useCallback(async () => {
     if (!description.trim() || isGenerating) return;

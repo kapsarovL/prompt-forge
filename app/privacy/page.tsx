@@ -42,7 +42,7 @@ export default function PrivacyPage() {
       <p>localStorage stores:</p>
       <ul>
         <li>
-          <strong>API keys</strong> — your personal keys for Gemini, Anthropic Claude, OpenAI GPT, and OpenCode.
+          <strong>API keys</strong> — your personal keys for Gemini, Anthropic Claude, and OpenCode.
           These are encrypted with AES-256-GCM using a key derived from your browser. They are sent directly to
           the respective AI provider and are never transmitted to any PromptForge server.
         </li>
@@ -76,12 +76,6 @@ export default function PrivacyPage() {
             Anthropic Privacy Policy
           </a>{" "}
           (Claude)
-        </li>
-        <li>
-          <a href="https://openai.com/policies/privacy-policy" target="_blank" rel="noopener noreferrer">
-            OpenAI Privacy Policy
-          </a>{" "}
-          (GPT)
         </li>
       </ul>
       <p>

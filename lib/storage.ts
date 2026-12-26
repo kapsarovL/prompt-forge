@@ -19,8 +19,6 @@ export const STORAGE_KEYS = {
   GEMINI_KEY: "promptforge_api_key",
   ANTHROPIC_KEY: "pf_anthropic_key",
   ANTHROPIC_MODEL: "pf_anthropic_model",
-  CODEX_KEY: "pf_codex_key",
-  CODEX_MODEL: "pf_codex_model",
   OPENCODE_KEY: "promptforge_opencode_api_key",
   OPENCODE_MODEL: "promptforge_opencode_model",
   OPENCODE_BASE_URL: "promptforge_opencode_base_url",

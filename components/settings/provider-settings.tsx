@@ -104,7 +104,7 @@ export function ProviderSettings({
             </p>
             <div className="space-y-1.5 px-1">
               <p className="text-[10px] font-mono text-zinc-500">OpenCode Zen: <span className="text-zinc-400">https://opencode.ai/zen/v1</span></p>
-              <p className="text-[10px] font-mono text-zinc-500">OpenAI-compatible: <span className="text-zinc-400">https://api.example.com/v1</span></p>
+              <p className="text-[10px] font-mono text-zinc-500">Compatible endpoint: <span className="text-zinc-400">https://api.example.com/v1</span></p>
               <p className="text-[10px] font-mono text-zinc-500">Self-hosted: <span className="text-zinc-400">http://localhost:8080/v1</span></p>
             </div>
             <div className="flex items-start gap-2 p-3 bg-amber-500/5 border border-amber-500/10 rounded-xl">

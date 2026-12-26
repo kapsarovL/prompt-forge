@@ -13,7 +13,6 @@ const FOOTER_LINKS = {
   Resources: [
     { label: "Gemini", href: "https://ai.google.dev/" },
     { label: "Claude", href: "https://www.anthropic.com" },
-    { label: "GPT", href: "https://platform.openai.com/" },
     { label: "OpenCode", href: "https://opencode.ai" },
   ],
   Legal: [

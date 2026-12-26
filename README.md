@@ -35,13 +35,13 @@ PromptForge is a client-side AI prompt engineering workspace built for freelance
 
 Turn rough intent into production-ready prompts through a focused cycle: **Generate → Refine → Evaluate → Organize**. Every prompt gets versioned automatically so you never lose a good iteration.
 
-**Bring your own API keys.** PromptForge connects directly to Gemini, Anthropic Claude, OpenAI, and OpenCode. Your keys stay in your browser — we never see them. Zero accounts, zero server storage, zero lock-in.
+**Bring your own API keys.** PromptForge connects directly to Gemini, Anthropic Claude, and OpenCode. Your keys stay in your browser — we never see them. Zero accounts, zero server storage, zero lock-in.
 
 ## Features
 
 ### Prompt Generation
 
-- **Multi-provider support** — Gemini, Anthropic Claude, OpenAI, and OpenCode
+- **Multi-provider support** — Gemini, Anthropic Claude, and OpenCode
 - **Smart Enhance** — AI rewrites your rough intent into a clearer description before generation
 - **Category-aware** — Coding, Creative, Analysis, General prompt categories
 - **Model selection** — Choose the specific model per provider
@@ -73,7 +73,7 @@ Turn rough intent into production-ready prompts through a focused cycle: **Gener
 | Framework | [Next.js 16](https://nextjs.org/) (App Router) |
 | UI | [React 19](https://react.dev/) · [Tailwind CSS v4](https://tailwindcss.com/) |
 | Animations | [Motion](https://motion.dev/) |
-| AI | [@google/genai](https://github.com/google-gemini/generative-ai-js) · [@anthropic-ai/sdk](https://github.com/anthropics/anthropic-sdk-typescript) · OpenAI-compatible APIs |
+| AI | [@google/genai](https://github.com/google-gemini/generative-ai-js) · [@anthropic-ai/sdk](https://github.com/anthropics/anthropic-sdk-typescript) · OpenCode-compatible APIs |
 | Icons | [Lucide React](https://lucide.dev/) |
 | Payments | [Paddle](https://www.paddle.com/) (subscriptions + billing portal) |
 | Database | [Neon Postgres](https://neon.tech/) · [Drizzle ORM](https://orm.drizzle.team/) |
@@ -185,7 +185,6 @@ pnpm start    # Start production server
 |----------|-------------|-------------------|
 | Gemini | [Google AI Studio](https://aistudio.google.com/app/apikey) | Settings → Google Gemini |
 | Anthropic | [Anthropic Console](https://console.anthropic.com/) | Settings → Anthropic |
-| OpenAI | [OpenAI Platform](https://platform.openai.com/api-keys) | Settings → Codex |
 | OpenCode | Your provider's dashboard | Settings → OpenCode |
 
 ---
@@ -217,7 +216,6 @@ prompt-forge/
 ├── lib/
 │   ├── gemini.ts               Gemini API client
 │   ├── anthropic.ts            Anthropic API client
-│   ├── codex.ts                OpenAI API client
 │   ├── opencode.ts             OpenCode API client
 │   ├── api.ts                  Unified generation interface
 │   ├── crypto.ts               AES-256-GCM encryption
@@ -243,8 +241,7 @@ All user data lives in **browser localStorage**. Clearing browser data resets ev
 |-----|-------------|
 | `promptforge_api_key` | Gemini API key |
 | `pf_anthropic_key` | Anthropic API key |
-| `pf_codex_key` | OpenAI API key |
-| `promptforge_opencode_api_key` | OpenAI-compatible API key |
+| `promptforge_opencode_api_key` | OpenCode API key |
 | `promptforge_provider` | Active provider |
 | `promptforge_history` | Generation history (max 50) |
 | `promptforge_versions` | Version snapshots (max 20) |

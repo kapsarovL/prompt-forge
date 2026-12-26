@@ -42,15 +42,12 @@ interface InputPanelProps {
   onSetOpencodeModel: (model: string) => void;
   anthropicModel?: string;
   onSetAnthropicModel?: (model: string) => void;
-  codexModel?: string;
-  onSetCodexModel?: (model: string) => void;
 }
 
 const PROVIDERS: { id: Provider; label: string; Icon: typeof Cpu | typeof Bot }[] = [
   { id: "gemini", label: "Gemini", Icon: Cpu },
   { id: "opencode", label: "OpenCode", Icon: Bot },
   { id: "anthropic", label: "Anthropic", Icon: Cpu },
-  { id: "codex", label: "Codex", Icon: Bot },
 ];
 
 export function InputPanel(props: InputPanelProps) {
@@ -66,7 +63,6 @@ export function InputPanel(props: InputPanelProps) {
     provider, setProvider,
     opencodeModel, onSetOpencodeModel,
     anthropicModel, onSetAnthropicModel,
-    codexModel, onSetCodexModel,
   } = props;
 
   return (
@@ -204,15 +200,13 @@ export function InputPanel(props: InputPanelProps) {
         <div className="relative group/dropdown">
           <select
             id="model"
-            value={provider === "opencode" ? opencodeModel : provider === "anthropic" && anthropicModel ? anthropicModel : provider === "codex" && codexModel ? codexModel : model}
+            value={provider === "opencode" ? opencodeModel : provider === "anthropic" && anthropicModel ? anthropicModel : model}
             onChange={(e) => {
               const val = e.target.value;
               if (provider === "opencode") {
                 onSetOpencodeModel(val);
               } else if (provider === "anthropic" && onSetAnthropicModel) {
                 onSetAnthropicModel(val);
-              } else if (provider === "codex" && onSetCodexModel) {
-                onSetCodexModel(val);
               } else {
                 setModel(val);
               }

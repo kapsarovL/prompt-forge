@@ -3,7 +3,6 @@ import type { EvaluationData, Provider } from "@/lib/types";
 import { getApiKey, createClient, generateWithRetry } from "@/lib/gemini";
 import { getOpenCodeConfig, openCodeGenerateWithRetry, openCodeEvaluate } from "@/lib/opencode";
 import { getAnthropicKey, getAnthropicModel, generateWithAnthropic, evaluateWithAnthropic } from "@/lib/anthropic";
-import { getCodexKey, getCodexModel, generateWithCodex, evaluateWithCodex } from "@/lib/codex";
 import { sanitizeDescription, sanitizeRefine, sanitizeEvaluation } from "@/lib/sanitize";
 
 export interface ApiConfig {
@@ -16,10 +15,6 @@ export interface ApiConfig {
     baseUrl: string;
   } | null;
   anthropicConfig?: {
-    apiKey: string;
-    model: string;
-  } | null;
-  codexConfig?: {
     apiKey: string;
     model: string;
   } | null;
@@ -41,17 +36,6 @@ function resolveAnthropicConfig(
   return {
     apiKey: key,
     model: anthropicConfig?.model || getAnthropicModel(),
-  };
-}
-
-function resolveCodexConfig(
-  codexConfig?: ApiConfig["codexConfig"],
-): ApiConfig["codexConfig"] {
-  const key = codexConfig?.apiKey || getCodexKey();
-  if (!key) return null;
-  return {
-    apiKey: key,
-    model: codexConfig?.model || getCodexModel(),
   };
 }
 
@@ -144,22 +128,6 @@ async function anthropicGenerate(
   );
 }
 
-async function codexGenerate(
-  cfg: NonNullable<ApiConfig["codexConfig"]>,
-  systemInstruction: string,
-  content: string,
-  temperature: number,
-  signal?: AbortSignal,
-): Promise<string> {
-  return generateWithCodex(
-    cfg.apiKey,
-    systemInstruction,
-    [{ role: "user", content }],
-    { model: cfg.model, temperature },
-    signal,
-  );
-}
-
 async function opencodeGenerate(
   cfg: NonNullable<ApiConfig["opencodeConfig"]>,
   systemInstruction: string,
@@ -193,11 +161,6 @@ async function dispatchGenerate(
   if (provider === "anthropic") {
     const cfg = requireConfig(resolveAnthropicConfig(config.anthropicConfig), "Anthropic");
     return anthropicGenerate(cfg, systemInstruction, content, temperature, signal);
-  }
-
-  if (provider === "codex") {
-    const cfg = requireConfig(resolveCodexConfig(config.codexConfig), "Codex");
-    return codexGenerate(cfg, systemInstruction, content, temperature, signal);
   }
 
   if (provider === "opencode") {
@@ -268,20 +231,6 @@ export async function evaluatePrompt(
   if (provider === "anthropic") {
     const cfg = requireConfig(resolveAnthropicConfig(config.anthropicConfig), "Anthropic");
     const raw = await evaluateWithAnthropic(
-      safePrompt,
-      "You are a Prompt Quality Evaluator. Analyze the provided prompt based on three key criteria: Clarity, Specificity, and Misinterpretation Risk. Return ONLY valid JSON with no markdown wrapping, no code fences, no preamble.",
-      "Provide a JSON object with these fields: rating (number 1-10), criteria (object with clarity, specificity, misinterpretationRisk, each 1-10), strengths (string array), weaknesses (string array), suggestions (string array). Return ONLY the JSON object.",
-      cfg.apiKey,
-      cfg.model,
-      signal,
-    );
-    if (!raw) throw new Error("Could not evaluate the prompt.");
-    return parseJsonResponse<EvaluationData>(raw);
-  }
-
-  if (provider === "codex") {
-    const cfg = requireConfig(resolveCodexConfig(config.codexConfig), "Codex");
-    const raw = await evaluateWithCodex(
       safePrompt,
       "You are a Prompt Quality Evaluator. Analyze the provided prompt based on three key criteria: Clarity, Specificity, and Misinterpretation Risk. Return ONLY valid JSON with no markdown wrapping, no code fences, no preamble.",
       "Provide a JSON object with these fields: rating (number 1-10), criteria (object with clarity, specificity, misinterpretationRisk, each 1-10), strengths (string array), weaknesses (string array), suggestions (string array). Return ONLY the JSON object.",

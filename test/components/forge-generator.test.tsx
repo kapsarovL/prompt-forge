@@ -115,7 +115,7 @@ describe("ForgeGenerator", () => {
     expect(screen.getByText("Gemini")).toBeInTheDocument();
     expect(screen.getByText("OpenCode")).toBeInTheDocument();
     expect(screen.getByText("Anthropic")).toBeInTheDocument();
-    expect(screen.getByText("Codex")).toBeInTheDocument();
+    expect(screen.queryByText("Codex")).not.toBeInTheDocument();
   });
 
   it("renders model selector", () => {

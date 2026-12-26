@@ -65,7 +65,7 @@ export const OPENCODE_MODELS: OpenCodeModelOption[] = [
   { id: "opencode/big-pickle-2", label: "Big Pickle 2", description: "Latest generation" },
 ];
 
-export type Provider = "gemini" | "opencode" | "anthropic" | "codex";
+export type Provider = "gemini" | "opencode" | "anthropic";
 
 export interface AnthropicModelOption {
   id: string;
@@ -79,24 +79,11 @@ export const ANTHROPIC_MODELS: AnthropicModelOption[] = [
   { id: "claude-opus-4-20250514", label: "Claude Opus 4", description: "Most capable, deep reasoning" },
 ];
 
-export interface CodexModelOption {
-  id: string;
-  label: string;
-  description: string;
-}
-
-export const CODEX_MODELS: CodexModelOption[] = [
-  { id: "gpt-4o", label: "GPT-4o", description: "Best all-around, multimodal" },
-  { id: "gpt-4o-mini", label: "GPT-4o Mini", description: "Fast, cost-effective" },
-  { id: "o3-mini", label: "o3-mini", description: "Reasoning, complex tasks" },
-];
-
 /** Flat lookup of model ID → display label for UI badges. */
 export const MODEL_LABELS: Record<string, string> = Object.fromEntries([
   ...MODELS.map(m => [m.id, m.label]),
   ...OPENCODE_MODELS.map(m => [m.id, m.label]),
   ...ANTHROPIC_MODELS.map(m => [m.id, m.label]),
-  ...CODEX_MODELS.map(m => [m.id, m.label]),
 ]);
 
 export interface Template {

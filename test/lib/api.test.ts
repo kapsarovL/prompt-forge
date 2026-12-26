@@ -21,13 +21,6 @@ vi.mock("@/lib/anthropic", () => ({
   evaluateWithAnthropic: vi.fn(),
 }));
 
-vi.mock("@/lib/codex", () => ({
-  getCodexKey: vi.fn(() => null),
-  getCodexModel: vi.fn(() => "gpt-4o"),
-  generateWithCodex: vi.fn(),
-  evaluateWithCodex: vi.fn(),
-}));
-
 vi.mock("@/lib/sanitize", () => ({
   sanitizeDescription: vi.fn((text: string) => ({ text, flagged: false })),
   sanitizeRefine: vi.fn((text: string) => ({ text, flagged: false })),
@@ -39,12 +32,10 @@ import { generatePrompt, refinePrompt, smartEnhance, evaluatePrompt, autoFixProm
 import { generateWithRetry, createClient, getApiKey } from "@/lib/gemini";
 import { openCodeGenerateWithRetry, openCodeEvaluate } from "@/lib/opencode";
 import { generateWithAnthropic, evaluateWithAnthropic } from "@/lib/anthropic";
-import { generateWithCodex, evaluateWithCodex } from "@/lib/codex";
 import { sanitizeDescription, sanitizeRefine, sanitizeEvaluation } from "@/lib/sanitize";
 
 const geminiConfig: ApiConfig = { provider: "gemini", geminiKey: "g-key", geminiModel: "gemini-3.1-pro-preview" };
 const anthropicConfig: ApiConfig = { provider: "anthropic", anthropicConfig: { apiKey: "a-key", model: "claude-sonnet-4-20250514" } };
-const codexConfig: ApiConfig = { provider: "codex", codexConfig: { apiKey: "c-key", model: "gpt-4o" } };
 const opencodeConfig: ApiConfig = { provider: "opencode", opencodeConfig: { apiKey: "oc-key", model: "opencode/big-pickle", baseUrl: "https://oc.example.com" } };
 
 beforeEach(() => {
@@ -77,15 +68,6 @@ describe("generatePrompt", () => {
     expect(call[2][0].content).toContain("write a story");
   });
 
-  it("calls Codex provider with correct args", async () => {
-    vi.mocked(generateWithCodex).mockResolvedValue("codex result");
-
-    const result = await generatePrompt("analyze data", "analysis", codexConfig);
-
-    expect(result).toBe("codex result");
-    expect(generateWithCodex).toHaveBeenCalledOnce();
-  });
-
   it("calls OpenCode provider with correct args", async () => {
     vi.mocked(openCodeGenerateWithRetry).mockResolvedValue("opencode result");
 
@@ -106,12 +88,6 @@ describe("generatePrompt", () => {
     const noKeyConfig: ApiConfig = { provider: "anthropic", anthropicConfig: null };
 
     await expect(generatePrompt("test", "coding", noKeyConfig)).rejects.toThrow("Anthropic API key is missing");
-  });
-
-  it("throws when Codex key is missing", async () => {
-    const noKeyConfig: ApiConfig = { provider: "codex", codexConfig: null };
-
-    await expect(generatePrompt("test", "coding", noKeyConfig)).rejects.toThrow("Codex API key is missing");
   });
 
   it("throws when OpenCode key is missing", async () => {
@@ -153,14 +129,6 @@ describe("refinePrompt", () => {
     expect(generateWithAnthropic).toHaveBeenCalledOnce();
   });
 
-  it("calls Codex refine", async () => {
-    vi.mocked(generateWithCodex).mockResolvedValue("refined by gpt");
-
-    const result = await refinePrompt("original", "add examples", codexConfig);
-
-    expect(result).toBe("refined by gpt");
-  });
-
   it("calls OpenCode refine", async () => {
     vi.mocked(openCodeGenerateWithRetry).mockResolvedValue("refined by oc");
 
@@ -195,14 +163,6 @@ describe("smartEnhance", () => {
     const result = await smartEnhance("short", anthropicConfig);
 
     expect(result).toBe("enhanced by claude");
-  });
-
-  it("calls Codex enhance", async () => {
-    vi.mocked(generateWithCodex).mockResolvedValue("enhanced by gpt");
-
-    const result = await smartEnhance("brief", codexConfig);
-
-    expect(result).toBe("enhanced by gpt");
   });
 
   it("calls OpenCode enhance", async () => {
@@ -251,14 +211,6 @@ describe("evaluatePrompt", () => {
 
     expect(result.rating).toBe(8);
     expect(result.strengths).toEqual(["clear intent"]);
-  });
-
-  it("calls Codex evaluate and parses JSON", async () => {
-    vi.mocked(evaluateWithCodex).mockResolvedValue(evaluationJson);
-
-    const result = await evaluatePrompt("test prompt", codexConfig);
-
-    expect(result.rating).toBe(8);
   });
 
   it("calls OpenCode evaluate and parses JSON", async () => {
@@ -319,14 +271,6 @@ describe("autoFixPrompt", () => {
     const result = await autoFixPrompt("bad", mockEvaluation, anthropicConfig);
 
     expect(result).toBe("fixed by claude");
-  });
-
-  it("calls Codex autoFix", async () => {
-    vi.mocked(generateWithCodex).mockResolvedValue("fixed by gpt");
-
-    const result = await autoFixPrompt("bad", mockEvaluation, codexConfig);
-
-    expect(result).toBe("fixed by gpt");
   });
 
   it("calls OpenCode autoFix", async () => {

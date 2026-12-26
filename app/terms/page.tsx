@@ -22,7 +22,7 @@ export default function TermsPage() {
       <h2>2. Description of Service</h2>
       <p>
         PromptForge is a browser-based AI prompt crafting tool. It enables users to generate, refine, evaluate,
-        version, and manage prompts for large language models including Google Gemini, Anthropic Claude, OpenAI GPT,
+        version, and manage prompts for large language models including Google Gemini, Anthropic Claude,
         and OpenCode. The application runs entirely client-side in your web browser.
       </p>
       <p>
@@ -105,7 +105,7 @@ export default function TermsPage() {
 
       <h2>10. Third-Party Services</h2>
       <p>
-        The Service integrates with third-party AI providers (Gemini, Claude, GPT, OpenCode) and Paddle (payment
+        The Service integrates with third-party AI providers (Gemini, Claude, OpenCode) and Paddle (payment
         processing). Your use of these third-party services is governed by their respective terms and privacy
         policies. PromptForge is not responsible for the availability, accuracy, or practices of third-party
         services.
